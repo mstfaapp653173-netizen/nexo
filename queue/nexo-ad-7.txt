@@ -1,0 +1,6 @@
+concept: 6 - يوم بحياة صاحب مطعم | layout: day clock header (9 AM → 1 PM → 10 PM → 2 AM) with phone notifications, rush tickets, unanswered night messages, then bot chat + website menu | ig thumb_offset: 0 (frame 0 is the title card)
+صاحب مطعم؟ هذا يومك من الصبح لنص الليل 🍽️
+رسائل وزحمة وطلبات بالليل… وموظف المبيعات الذكي من NEXO يرد بثانية، يراوي المنيو ويثبّت الطلب وإنت نايم. راسلنا… ودزّه لصاحب مطعم تعرفه.
+#نيكسو #NEXO #مطاعم #بوت_رد_تلقائي #موظف_مبيعات_ذكي
+TIKTOK:
+9 الصبح رسائل، 1 الظهر زحمة، 10 بالليل طلبات… منو يرد؟ 🤖 دزّه لصاحب مطعم تعرفه #نيكسو #NEXO #مطاعم #بوت_رد_تلقائي #fyp
