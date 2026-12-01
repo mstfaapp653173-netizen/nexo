@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0e11">
+<meta name="robots" content="noindex,nofollow">
+<title>Alfa Cafe · Garson Paneli</title>
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d0e11;--card:#17191e;--line:rgba(255,255,255,.08);--ink:#f1ece4;--mute:#9a958c;--gold:#c9a05a;--gold2:#e8c98a;--ok:#5fb37a;--red:#e0604f}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Readex Pro",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+.price{color:var(--gold2);font-weight:600;white-space:nowrap}
+.logo{border-radius:50%;background:#fff url(logo.png) center/cover;box-shadow:0 0 0 1.5px var(--gold)}
+.langs{display:flex;border:1px solid var(--line);border-radius:99px;padding:3px;direction:ltr}
+.langs button{min-width:40px;height:32px;border-radius:99px;font-size:13px;font-weight:600;color:var(--mute)}
+.langs button[aria-pressed=true]{background:var(--gold);color:#111}
+
+/* LOCK */
+.lock{min-height:100vh;display:grid;place-items:center;padding:24px;text-align:center;background:radial-gradient(60% 50% at 50% 30%,#1d1a16,var(--bg))}
+.lock h1{font-size:22px;margin:14px 0 4px}.lock p{color:var(--mute);margin:0 0 18px;font-size:14px}
+.lock .langs{position:absolute;top:calc(14px + env(safe-area-inset-top));inset-inline-end:16px}
+.dots{display:flex;gap:12px;justify-content:center;margin-bottom:22px}
+.dots i{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--gold);transition:background .15s}.dots i.f{background:var(--gold)}
+.dots.err{animation:shake .4s}@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.pad{display:grid;grid-template-columns:repeat(3,72px);gap:14px;justify-content:center;direction:ltr}
+.pad button{height:72px;border-radius:50%;background:var(--card);border:1px solid var(--line);font-size:24px}
+.pad button:active{background:var(--gold);color:#111}
+
+/* BOARD */
+.top{position:sticky;top:0;z-index:10;background:rgba(13,14,17,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.top .wrap{display:flex;align-items:center;gap:10px;padding-block:12px}
+.top h1{font-size:17px;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top h1 small{display:flex;align-items:center;gap:6px;color:var(--mute);font-size:12px;font-weight:400}
+.live{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok);animation:bl 2s infinite}@keyframes bl{50%{opacity:.3}}
+.ibtn{height:38px;min-width:38px;padding:0 10px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:14px;flex:none}
+.ibtn.on{border-color:var(--gold);color:var(--gold2)}
+.tabs{display:flex;gap:6px;padding:0 16px 10px;max-width:1100px;margin:0 auto;overflow-x:auto;scrollbar-width:none}
+.tabs button{flex:none;min-height:38px;padding:0 14px;border-radius:10px;color:var(--mute);font-size:14px;display:flex;align-items:center;gap:6px}
+.tabs button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:inset 0 -2px var(--gold)}
+.tabs em{font-style:normal;background:var(--gold);color:#111;border-radius:99px;font-size:11.5px;padding:0 7px;font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.stat small{color:var(--mute);font-size:12.5px}.stat b{display:block;font-size:clamp(16px,4.6vw,26px);font-weight:600;white-space:nowrap}
+.olist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px;padding-bottom:40px}
+.ord{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:8px;position:relative;overflow:hidden}
+.ord::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--c)}
+.ord.fresh{animation:flash 1.2s 3}@keyframes flash{50%{box-shadow:0 0 0 3px var(--gold2)}}
+.oh{display:flex;align-items:center;gap:10px}
+.tn{width:50px;height:50px;border-radius:14px;background:rgba(201,160,90,.14);color:var(--gold2);display:grid;place-items:center;font-size:21px;font-weight:700;flex:none}
+.oh div{flex:1}.oh small{color:var(--mute);font-size:12.5px;display:block}
+.st{font-size:12px;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.06);color:var(--c);white-space:nowrap}
+.ord ul{margin:0;padding:0;list-style:none;display:grid;gap:4px}
+.ord li{display:flex;gap:8px}.ord li b{color:var(--gold2);min-width:28px}
+.note{font-size:13.5px;background:rgba(255,255,255,.04);border-radius:10px;padding:6px 10px;color:#e9d9bd}
+.oact button{width:100%;min-height:48px;border-radius:12px;font-weight:600;background:var(--c);color:#111}
+.empty{grid-column:1/-1;text-align:center;color:var(--mute);padding:50px 16px;border:1px dashed var(--line);border-radius:18px}
+.field{display:grid;gap:6px;margin-top:12px;font-size:14px;color:var(--mute)}
+.field input{font:inherit;font-size:16px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);direction:ltr}
+.qrgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin:16px 0 40px}
+.qrc{background:linear-gradient(160deg,#2a1a0f,#140c07);border:1px solid rgba(201,160,90,.45);border-radius:20px;padding:14px;text-align:center}
+.qrc .q{background:#fff;border-radius:12px;padding:8px;margin:10px auto;width:132px;height:132px}
+.qrc .q img,.qrc .q canvas{width:116px!important;height:116px!important}
+.qrc b{font:800 15px Cinzel,serif;letter-spacing:.25em;color:var(--gold2)}
+.qrc a{display:inline-block;margin-top:6px;font-size:12.5px;color:var(--mute)}
+.hint{color:var(--mute);font-size:13px;margin:12px 0 0}
+</style>
+</head>
+<body>
+
+<section class="lock" id="lock">
+  <div class="langs"><button data-lang="tr">TR</button><button data-lang="ar">ع</button></div>
+  <div>
+    <div class="logo" style="width:78px;height:78px;margin:0 auto"></div>
+    <h1 data-t="panel"></h1>
+    <p><span data-t="enter"></span><br><span style="opacity:.7" data-t="demoPin"></span></p>
+    <div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>
+    <div class="pad" id="pad"></div>
+  </div>
+</section>
+
+<section id="board" hidden>
+  <header class="top">
+    <div class="wrap">
+      <div class="logo" style="width:40px;height:40px;flex:none"></div>
+      <h1><span data-t="panel"></span><small><i class="live"></i><span data-t="live"></span></small></h1>
+      <div class="langs"><button data-lang="tr">TR</button><button data-lang="ar">ع</button></div>
+      <button class="ibtn" id="sndBtn" aria-label="Sound">🔈</button>
+      <button class="ibtn" id="outBtn" aria-label="Logout">⎋</button>
+    </div>
+    <div class="tabs" id="tabs"></div>
+  </header>
+  <div class="wrap">
+    <div id="ordersView">
+      <div class="stats">
+        <div class="stat"><small data-t="pending"></small><b id="sPend">0</b></div>
+        <div class="stat"><small data-t="today"></small><b id="sDay">0</b></div>
+        <div class="stat"><small data-t="sales"></small><b id="sSales">0</b></div>
+      </div>
+      <div class="olist" id="olist"></div>
+    </div>
+    <div id="qrView" hidden>
+      <div class="field"><label for="baseUrl" data-t="urlLbl"></label><input id="baseUrl"></div>
+      <div class="field"><label for="tCount" data-t="countLbl"></label><input id="tCount" type="number" min="1" max="80" value="12"></div>
+      <p class="hint" data-t="qrHint"></p>
+      <div class="qrgrid" id="qrs"></div>
+    </div>
+  </div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="common.js"></script>
+<script>
+{
+const {$,$$,esc,buzz,ITEMS,SUGAR,fmt,setLang,orders,publish,connect,on}=ALFA;
+const T={
+tr:{panel:'Garson Paneli',enter:'Giriş için şifreyi girin',demoPin:'Demo şifre: 1234',live:'Canlı · Alfa Cafe',
+ active:'Aktif',fresh:'Yeni',done:'Tamamlanan',qr:'Masa QR Kodları',pending:'Bekleyen',today:'Bugünkü sipariş',sales:'Bugünkü satış',
+ table:'Masa',now:'şimdi',ago:'{m} dk önce',S:{new:'Yeni',prep:'Hazırlanıyor',way:'Yolda',done:'Tamamlandı'},
+ A:{new:'Siparişi Al',prep:'Masaya Götür',way:'Teslim Edildi'},call:'🔔 Garson çağırıyor',bill:'🧾 Hesap istiyor',cTag:'Çağrı',bTag:'Hesap',ok:'Tamam',
+ empty:'Şu an sipariş yok — yeni sipariş sesli bildirimle burada görünür',emptyDone:'Henüz tamamlanan sipariş yok',
+ urlLbl:'Menü adresi (masa numarası sona eklenir)',countLbl:'Masa sayısı',qrHint:'Her QR kendi masasının menüsünü açar. Yazdırıp masalara yapıştırın.',scan:'Okut & Sipariş Ver',try:'Masayı dene ↗'},
+ar:{panel:'لوحة الكابتن',enter:'أدخل الرمز السري للدخول',demoPin:'رمز العرض: 1234',live:'مباشر · Alfa Cafe',
+ active:'النشطة',fresh:'جديدة',done:'المنجزة',qr:'باركودات الطاولات',pending:'بانتظار',today:'طلبات اليوم',sales:'مبيعات اليوم',
+ table:'طاولة',now:'هسه',ago:'قبل {m} د',S:{new:'جديد',prep:'يتحضّر',way:'بالطريق',done:'منجز'},
+ A:{new:'استلام الطلب',prep:'بالطريق للطاولة',way:'تم التسليم'},call:'🔔 الزبون يريد الكابتن',bill:'🧾 الزبون يريد الحساب',cTag:'نداء',bTag:'حساب',ok:'تم',
+ empty:'ماكو طلبات هسه — أول ما زبون يطلب يظهر هنا مع صوت',emptyDone:'ماكو طلبات منجزة بعد',
+ urlLbl:'رابط المنيو (رقم الطاولة ينضاف بالآخر)',countLbl:'عدد الطاولات',qrHint:'كل باركود يفتح منيو طاولته. اطبعها والصقها على الطاولات.',scan:'صوّر واطلب',try:'جرّب الطاولة ↗'}};
+const t=k=>T[ALFA.lang][k];
+const NEXT={new:'prep',prep:'way',way:'done'};
+const COL={new:'#e8c98a',prep:'#6aa8e8',way:'#c78ae8',done:'#5fb37a'};
+
+/* ---------- PIN (demo only — real protection must be server-side) ---------- */
+const PIN='1234';let pin='';
+const authed=()=>{try{return sessionStorage.getItem('alfa-cap')==='1'}catch(e){return pin===PIN}};
+$('#pad').innerHTML=[1,2,3,4,5,6,7,8,9,'',0,'⌫'].map(k=>k===''?'<span></span>':`<button data-k="${k}">${k}</button>`).join('');
+const dots=()=>$$('#dots i').forEach((d,i)=>d.classList.toggle('f',i<pin.length));
+$('#pad').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;buzz(8);
+  pin=k==='⌫'?pin.slice(0,-1):(pin+k).slice(0,4);dots();
+  if(pin.length===4){if(pin===PIN){try{sessionStorage.setItem('alfa-cap','1')}catch(e){}setTimeout(enter,150)}
+   else{const d=$('#dots');d.classList.add('err');buzz(120);setTimeout(()=>{d.classList.remove('err');pin='';dots()},450)}}};
+addEventListener('keydown',e=>{if($('#lock').hidden)return;if(/^\d$/.test(e.key))$(`[data-k="${e.key}"]`).click();if(e.key==='Backspace')$('[data-k="⌫"]').click()});
+function enter(){$('#lock').hidden=true;$('#board').hidden=false;render()}
+$('#outBtn').onclick=()=>{try{sessionStorage.removeItem('alfa-cap')}catch(e){}pin='';dots();$('#board').hidden=true;$('#lock').hidden=false};
+
+/* ---------- sound ---------- */
+let audio=null;
+$('#sndBtn').onclick=()=>{try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();audio.resume();ding();$('#sndBtn').textContent='🔊';$('#sndBtn').classList.add('on')}catch(e){}};
+function ding(){if(!audio)return;const s=audio.currentTime;[[0,988],[.16,1319],[.32,1568]].forEach(([d,f])=>{const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=f;
+  g.gain.setValueAtTime(.0001,s+d);g.gain.exponentialRampToValueAtTime(.35,s+d+.02);g.gain.exponentialRampToValueAtTime(.0001,s+d+.5);o.connect(g).connect(audio.destination);o.start(s+d);o.stop(s+d+.55)})}
+
+/* ---------- board ---------- */
+let filter='active';const freshIds=new Set();
+function tabs(){
+  const n=[...orders.values()].filter(o=>o.status==='new').length;
+  $('#tabs').innerHTML=[['active',t('active')],['new',t('fresh'),n],['done',t('done')],['qr',t('qr')]]
+    .map(([f,l,c])=>`<button data-f="${f}" aria-pressed="${f===filter}">${l}${c?`<em>${c}</em>`:''}</button>`).join('');
+}
+$('#tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;filter=b.dataset.f;$('#ordersView').hidden=filter==='qr';$('#qrView').hidden=filter!=='qr';render()};
+const ago=ts=>{const m=Math.floor((Date.now()-ts)/60000);return m<1?t('now'):m<60?t('ago').replace('{m}',m):new Date(ts).toLocaleTimeString(ALFA.lang==='ar'?'ar-IQ':'tr-TR',{hour:'2-digit',minute:'2-digit'})};
+const iname=id=>ITEMS[id]?ITEMS[id][ALFA.lang]:esc(id);
+function render(){
+  tabs();
+  if(filter==='qr')return renderQr();
+  const all=[...orders.values()].sort((a,b)=>b.t-a.t),today=all.filter(o=>o.kind==='order'&&new Date(o.t).toDateString()===new Date().toDateString());
+  const pend=all.filter(o=>o.status!=='done');
+  $('#sPend').textContent=pend.length;$('#sDay').textContent=today.length;$('#sSales').textContent=fmt(today.reduce((s,o)=>s+(+o.total||0),0));
+  document.title=(pend.length?`(${pend.length}) `:'')+'Alfa Cafe · '+t('panel');
+  const list=all.filter(o=>filter==='done'?o.status==='done':filter==='new'?o.status==='new':o.status!=='done');
+  $('#olist').innerHTML=list.length?list.map(o=>{
+    const call=o.kind!=='order',open=o.status!=='done',c=call&&open?'#e0604f':COL[o.status];
+    const tag=call&&open?t(o.kind==='call'?'cTag':'bTag'):t('S')[o.status];
+    const action=!open?'':call?`<button data-id="${esc(o.id)}" data-to="done">${t('ok')}</button>`:`<button data-id="${esc(o.id)}" data-to="${NEXT[o.status]}">${t('A')[o.status]}</button>`;
+    return `<article class="ord ${freshIds.has(o.id)?'fresh':''}" style="--c:${c}">
+     <div class="oh"><span class="tn">${+o.table||'?'}</span><div><b>${t('table')} ${+o.table||'?'}</b><small>${ago(o.t)}</small></div><span class="st">${tag}</span></div>
+     ${call?`<div style="font-size:17px;font-weight:600">${t(o.kind==='call'?'call':'bill')}</div>`
+     :`<ul>${(o.items||[]).map(i=>`<li><b>${+i.q}×</b><span>${iname(i.id)}${i.opt!=null&&SUGAR[ALFA.lang][i.opt]?` <small style="color:var(--mute)">(${SUGAR[ALFA.lang][i.opt]})</small>`:''}</span></li>`).join('')}</ul>
+     ${o.note?`<div class="note">📝 ${esc(o.note)}</div>`:''}<div class="price">${fmt(+o.total||0)}</div>`}
+     ${action?`<div class="oact">${action}</div>`:''}</article>`}).join('')
+    :`<div class="empty">${filter==='done'?t('emptyDone'):t('empty')}</div>`;
+  freshIds.clear();
+}
+$('#olist').onclick=e=>{const b=e.target.closest('[data-id]');if(!b)return;buzz(15);publish({type:'status',id:b.dataset.id,status:b.dataset.to})};
+on((ev,src)=>{
+  if(ev.type==='order'&&src==='live'){freshIds.add(ev.o.id);ding();buzz([40,60,40])}
+  if(!$('#board').hidden)render();
+});
+setInterval(()=>{if(!$('#board').hidden&&filter!=='qr')render()},30000);
+
+/* ---------- QR codes ---------- */
+$('#baseUrl').value=new URL('./',location.href).href+'?t=';
+function renderQr(){
+  const base=$('#baseUrl').value.trim(),n=Math.min(80,Math.max(1,+$('#tCount').value||1));
+  $('#qrs').innerHTML=Array.from({length:n},(_,i)=>`<div class="qrc"><b>ALFA</b><div class="q" id="qr${i+1}"></div><div style="font-weight:600">${t('table')} ${i+1}</div>
+    <small style="color:var(--mute)">${t('scan')}</small><br><a href="${esc(base+(i+1))}" target="_blank" rel="noopener">${t('try')}</a></div>`).join('');
+  if(window.QRCode)for(let i=1;i<=n;i++)new QRCode($('#qr'+i),{text:base+(i),width:232,height:232,colorDark:'#1c1209',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
+}
+$('#baseUrl').oninput=renderQr;$('#tCount').oninput=renderQr;
+
+$$('[data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang,T,()=>{if(!$('#board').hidden)render()}));
+setLang(ALFA.lang,T);connect();
+if(authed())enter();
+}
+</script>
+</body>
+</html>
