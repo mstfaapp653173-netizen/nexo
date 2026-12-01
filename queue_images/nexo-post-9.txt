@@ -1,0 +1,4 @@
+concept: 4 - before / after (الرسائل تنتظر… ← رد بثانية والطلب يتثبّت) | layout: split screen (muted grey "before" top half, bright blue "after" bottom half, diagonal glowing seam + arrow badge)
+نفس الصفحة ونفس الزبون… بس الفرق بالرد 👀
+قبل: رسائل تنتظر والزبون يروح لغيرك. بعد: موظف مبيعات ذكي يرد بثانية ويثبّت الطلب ليل ونهار. راسلنا وجرّبه على صفحتك… ودزّ البوست لصاحب محل تعرفه.
+#نيكسو #NEXO #بوت_رد_تلقائي #موظف_مبيعات_ذكي #محلات
