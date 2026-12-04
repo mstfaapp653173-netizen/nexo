@@ -1,0 +1,4 @@
+concept: 12 - FAQ card (أكثر الأسئلة عن موظف المبيعات الذكي) | layout: accordion list (app-style help screen: first row expanded with a bot answer bubble, numbered collapsed rows with chevrons and short answers)
+عندك سؤال عن موظف المبيعات الذكي؟ جمعنالك أكثر الأسئلة اللي تجينا وجوابها 💬
+يشتغل على ماسنجر وإنستغرام وواتساب، ونجهّزه ويّاك خطوة بخطوة. راسلنا بسؤالك… ودزّ البوست لصاحب محل تعرفه.
+#نيكسو #NEXO #موظف_مبيعات_ذكي #بوت_رد_تلقائي #تصميم_مواقع_بالعراق
