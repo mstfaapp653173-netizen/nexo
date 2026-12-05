@@ -1,7 +1,0 @@
-concept: 12 - اختبار سريع: محلك يحتاج موظف مبيعات ذكي؟ (fresh angle after the 10-concept rotation) | layout: swipeable quiz app: 3 yes/no question cards (repeated questions / night messages seen late / busy and forgot to reply), each tapped "إي" with a ripple, card flies away, score tracker fills → result card 3/3 → bot reveal in brackets → feature pills + mini chat → optional website → send prompt → outro | ig thumb_offset: 0 (frame 0 is the title card)
-اختبار صغير لمحلك: ثلاث أسئلة بس، وجاوب بصراحة 📝
-إذا جاوبت "إي" ولو على سؤال واحد، فمحلك يحتاج موظف مبيعات ذكي يرد بثانية ويثبّت الطلب ليل ونهار. راسلنا هسه… ودزّه لصاحب محل تعرفه.
-#نيكسو #NEXO #موظف_مبيعات_ذكي #بوت_رد_تلقائي #محلات
-TIKTOK:
-جاوب بصراحة: كم "إي" طلعتلك؟ 📝 ولو وحدة تكفي حتى تحتاج موظف مبيعات ذكي. دزّه لصاحب محل تعرفه
-#نيكسو #NEXO #بوت_رد_تلقائي #محلات #fyp
