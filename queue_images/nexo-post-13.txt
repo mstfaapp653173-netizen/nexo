@@ -1,0 +1,4 @@
+concept: 13 - industry card: salons (إيدك مشغولة بالزبون؟ البوت يرد ويثبّت الحجز بدالك) | layout: booking-app day schedule (time column + appointment slots marked "ثبّته البوت ✓", scissors badge in header) beside a chat panel, feature chip row + CTA
+إيدك بالمقص والزبون كاعد قدامك… والرسائل تنتظر؟ ✂️
+موظف المبيعات الذكي من نيكسو يرد على زبائن صالونك بثانية، يجاوب عن الخدمات ويثبّت الحجز ليل ونهار. راسلنا هسه… ودزّ البوست لصاحب محل تعرفه.
+#نيكسو #NEXO #صالونات #بوت_رد_تلقائي #موظف_مبيعات_ذكي
