@@ -1,0 +1,9 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body { font-family: Tajawal, system-ui, sans-serif; -webkit-tap-highlight-color: transparent; overscroll-behavior: none; }
+body { color: #1e1b4b; }
+input, button, select { font-family: inherit; }
+button { touch-action: manipulation; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
